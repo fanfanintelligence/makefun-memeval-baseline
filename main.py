@@ -14,7 +14,7 @@ if q:
  for e in D["events"]:
   a=e.get("attributes")or{}
   A=[set(k(x))for x in a.get("aliases")or[]]
-  sa=set(k((a.get("canonical_name")or"").replace("_"," ")))|{t for s in A if len(s)<2 for t in s}
+  sa=set(k((a.get("canonical_name")or"").replace("_"," ")))
   sa|={t for s in A if s<=Q for t in s}
   es=set(a.get("scope")or[])
   if(e["owner"]==d["user"])&(a.get("epistemic_status")in[None,"active","inferred"])==(a.get("type")!="open_question")>0and not any(map(a.get,["pinned","superseded_by","resolved_at"]))and("user:universal"not in es)and(not es or not C or es&C):E.append([set(k(e["content"])),sa,set().union(*A,sa),e["sequence"],e["id"]])
